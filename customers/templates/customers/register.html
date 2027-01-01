@@ -1,9 +1,6 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Register</title>
-</head>
-<body>
+{% extends "includes/base.html" %}
+{% block content %}
+<section>
   <h1>Customer Registration</h1>
   {% for message in messages %}<p>{{ message }}</p>{% endfor %}
   <form method="post">
@@ -11,5 +8,5 @@
     {{ form.as_p }}
     <button type="submit">Register</button>
   </form>
-</body>
-</html>
+</section>
+{% endblock %}

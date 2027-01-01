@@ -3,6 +3,7 @@ from django.contrib import messages
 from django.contrib.auth.hashers import make_password
 from .forms import CustomerForm
 
+
 def register(request):
     form = CustomerForm(request.POST or None)
     if form.is_valid():
@@ -12,3 +13,7 @@ def register(request):
         messages.success(request, 'Registration successful')
         return redirect(request.path)
     return render(request, 'customers/register.html', {'form': form})
+
+
+def login_page(request):
+    return render(request, 'customers/login.html')
